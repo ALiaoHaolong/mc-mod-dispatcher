@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * This class is used to store additional files information.
+ * Defines additional files to upload alongside the primary mod file.
  */
 public class AdditionalFiles {
 
@@ -36,9 +36,9 @@ public class AdditionalFiles {
     private final ProviderFactory providerFactory;
 
     /**
-     * Constructor
+     * Creates a new additional files configuration.
      *
-     * @param providerFactory The provider factory.
+     * @param providerFactory The factory used to wrap directly supplied files in providers.
      */
     @Inject
     public AdditionalFiles(ProviderFactory providerFactory) {
@@ -47,9 +47,9 @@ public class AdditionalFiles {
     }
 
     /**
-     * Get additional files as a list.
+     * Resolves all configured additional files.
      *
-     * @return A list of additional files.
+     * @return The additional files with their providers evaluated.
      */
     public List<AdditionalFile> resolveAll() {
         return internalAdditionalFiles.stream()
@@ -58,90 +58,90 @@ public class AdditionalFiles {
     }
 
     /**
-     * Add a sources jar file.
+     * Adds a sources JAR file.
      *
-     * @param file The file.
+     * @param file The sources JAR file.
      */
     public void sourcesJar(final RegularFile file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.SOURCES_JAR, providerFactory.provider(() -> file)));
     }
 
     /**
-     * Add a sources jar file.
+     * Adds a sources JAR file from a provider.
      *
-     * @param file The file.
+     * @param file The provider of the sources JAR file.
      */
     public void sourcesJar(final Provider<RegularFile> file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.SOURCES_JAR, file));
     }
 
     /**
-     * Add a dev jar file.
+     * Adds a development JAR file.
      *
-     * @param file The file.
+     * @param file The development JAR file.
      */
     public void devJar(final RegularFile file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.DEV_JAR, providerFactory.provider(() -> file)));
     }
 
     /**
-     * Add a dev jar file.
+     * Adds a development JAR file from a provider.
      *
-     * @param file The file.
+     * @param file The provider of the development JAR file.
      */
     public void devJar(final Provider<RegularFile> file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.DEV_JAR, file));
     }
 
     /**
-     * Add a Javadoc jar file.
+     * Adds a Javadoc JAR file.
      *
-     * @param file The file.
+     * @param file The Javadoc JAR file.
      */
     public void javadocJar(final RegularFile file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.JAVADOC_JAR, providerFactory.provider(() -> file)));
     }
 
     /**
-     * Add a Javadoc jar file.
+     * Adds a Javadoc JAR file from a provider.
      *
-     * @param file The file.
+     * @param file The provider of the Javadoc JAR file.
      */
     public void javadocJar(final Provider<RegularFile> file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.JAVADOC_JAR, file));
     }
 
     /**
-     * Add a signature file.
+     * Adds a signature file.
      *
-     * @param file The file.
+     * @param file The signature file.
      */
     public void signature(final RegularFile file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.SIGNATURE, providerFactory.provider(() -> file)));
     }
 
     /**
-     * Add a signature file.
+     * Adds a signature file from a provider.
      *
-     * @param file The file.
+     * @param file The provider of the signature file.
      */
     public void signature(final Provider<RegularFile> file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.SIGNATURE, file));
     }
 
     /**
-     * Add another file.
+     * Adds another file without a Modrinth-specific file type.
      *
-     * @param file The file.
+     * @param file The additional file.
      */
     public void other(final RegularFile file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.OTHER, providerFactory.provider(() -> file)));
     }
 
     /**
-     * Add another file.
+     * Adds another file without a Modrinth-specific file type from a provider.
      *
-     * @param file The file.
+     * @param file The provider of the additional file.
      */
     public void other(final Provider<RegularFile> file) {
         internalAdditionalFiles.add(new InternalAdditionalFile(AdditionalFileType.OTHER, file));

@@ -19,10 +19,10 @@ package io.github.aliaohaolong.mcmoddispatcher;
 import org.gradle.api.file.RegularFile;
 
 /**
- * This class is used to store additional file information.
+ * Represents an additional file to upload alongside the primary mod file.
  *
- * @param type The type of the additional file.
- * @param file The file.
+ * @param type The type of the additional file on Modrinth.
+ * @param file The resolved regular file to upload.
  */
 public record AdditionalFile(AdditionalFileType type, RegularFile file) {
 

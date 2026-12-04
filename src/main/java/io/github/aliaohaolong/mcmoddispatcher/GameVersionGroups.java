@@ -16,39 +16,36 @@
 
 package io.github.aliaohaolong.mcmoddispatcher;
 
-import java.util.ArrayList;
+import org.gradle.api.provider.ListProperty;
+
 import java.util.List;
 
 /**
- * This class is used to define the game version groups.
+ * Defines groups of Minecraft versions to publish together.
  */
-public class GameVersionGroups {
-
-    private final List<List<String>> gameVersionGroups;
+public abstract class GameVersionGroups {
 
     /**
-     * Create a new GameVersionGroups.
+     * Creates a game version group configuration.
      */
     public GameVersionGroups() {
-        this.gameVersionGroups = new ArrayList<>();
     }
 
     /**
-     * Get the game version groups.
+     * Gets the managed list of configured game version groups.
      *
-     * @return The game version groups.
+     * @return The managed list of game version groups.
      */
-    public List<List<String>> getAll() {
-        return List.copyOf(gameVersionGroups);
-    }
+    public abstract ListProperty<List<String>> getGameVersionGroups();
 
     /**
-     * Add a game version group.
+     * Adds a group of Minecraft versions to publish together.
+     * The first version is used in the names of the generated tasks.
      *
-     * @param gameVersions The Minecraft versions.
+     * @param gameVersions The Minecraft versions in the group.
      */
     public void gameVersions(String... gameVersions) {
-        gameVersionGroups.add(List.of(gameVersions));
+        getGameVersionGroups().add(List.of(gameVersions));
     }
 
 }

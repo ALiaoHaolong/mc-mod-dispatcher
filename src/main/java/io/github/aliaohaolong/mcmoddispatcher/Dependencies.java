@@ -17,107 +17,100 @@
 package io.github.aliaohaolong.mcmoddispatcher;
 
 import masecla.modrinth4j.model.version.ProjectVersion.ProjectDependencyType;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.gradle.api.provider.ListProperty;
 
 /**
- * This class is used to define dependencies for the mod.
+ * Provides a DSL for declaring the dependencies of a mod on Modrinth.
  */
-public class Dependencies {
-
-    private final List<Dependency> dependencies;
+public abstract class Dependencies {
 
     /**
-     * Constructor
+     * Creates an empty dependency configuration.
      */
     public Dependencies() {
-        this.dependencies = new ArrayList<>();
     }
 
     /**
-     * Gets the dependencies as a list.
+     * Gets the configured dependencies.
      *
-     * @return The dependencies as a list.
+     * @return The managed list of dependencies.
      */
-    public List<Dependency> getAll() {
-        return List.copyOf(dependencies);
-    }
+    public abstract ListProperty<Dependency> getDependencies();
 
     /**
-     * Adds a required dependency.
+     * Adds a required dependency without a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
      */
     public void required(final String projectIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.REQUIRED, projectIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.REQUIRED, projectIdOrSlug));
     }
 
     /**
-     * Adds an optional dependency.
+     * Adds an optional dependency without a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
      */
     public void optional(final String projectIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.OPTIONAL, projectIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.OPTIONAL, projectIdOrSlug));
     }
 
     /**
-     * Adds an incompatible dependency.
+     * Adds an incompatible dependency without a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
      */
     public void incompatible(final String projectIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.INCOMPATIBLE, projectIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.INCOMPATIBLE, projectIdOrSlug));
     }
 
     /**
-     * Adds an embedded dependency.
+     * Adds an embedded dependency without a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
      */
     public void embedded(final String projectIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.EMBEDDED, projectIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.EMBEDDED, projectIdOrSlug));
     }
 
     /**
-     * Adds a required dependency with a specific version.
+     * Adds a required dependency for a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
-     * @param versionIdOrSlug The version ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
+     * @param versionIdOrSlug The version ID or slug of the dependency.
      */
     public void required(final String projectIdOrSlug, final String versionIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.REQUIRED, projectIdOrSlug, versionIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.REQUIRED, projectIdOrSlug, versionIdOrSlug));
     }
 
     /**
-     * Adds an optional dependency with a specific version.
+     * Adds an optional dependency for a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
-     * @param versionIdOrSlug The version ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
+     * @param versionIdOrSlug The version ID or slug of the dependency.
      */
     public void optional(final String projectIdOrSlug, final String versionIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.OPTIONAL, projectIdOrSlug, versionIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.OPTIONAL, projectIdOrSlug, versionIdOrSlug));
     }
 
     /**
-     * Adds an incompatible dependency with a specific version.
+     * Adds an incompatible dependency for a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
-     * @param versionIdOrSlug The version ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
+     * @param versionIdOrSlug The version ID or slug of the dependency.
      */
     public void incompatible(final String projectIdOrSlug, final String versionIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.INCOMPATIBLE, projectIdOrSlug, versionIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.INCOMPATIBLE, projectIdOrSlug, versionIdOrSlug));
     }
 
     /**
-     * Adds an embedded dependency with a specific version.
+     * Adds an embedded dependency for a specific version.
      *
-     * @param projectIdOrSlug The project ID or slug.
-     * @param versionIdOrSlug The version ID or slug.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
+     * @param versionIdOrSlug The version ID or slug of the dependency.
      */
     public void embedded(final String projectIdOrSlug, final String versionIdOrSlug) {
-        dependencies.add(new Dependency(ProjectDependencyType.EMBEDDED, projectIdOrSlug, versionIdOrSlug));
+        getDependencies().add(new Dependency(ProjectDependencyType.EMBEDDED, projectIdOrSlug, versionIdOrSlug));
     }
 
 }

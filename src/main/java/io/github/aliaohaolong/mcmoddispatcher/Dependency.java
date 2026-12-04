@@ -22,11 +22,11 @@ import masecla.modrinth4j.model.version.ProjectVersion.ProjectDependency;
 import masecla.modrinth4j.model.version.ProjectVersion.ProjectDependencyType;
 
 /**
- * A dependency for a mod.
+ * Describes a dependency of a mod on another Modrinth project.
  *
- * @param dependencyType  The type of the dependency.
- * @param projectIdOrSlug The project id or slug of the dependency.
- * @param versionIdOrSlug The version id or slug of the dependency.
+ * @param dependencyType The type of the dependency.
+ * @param projectIdOrSlug The project ID or slug of the dependency.
+ * @param versionIdOrSlug The version ID or slug of the dependency, or {@code null} if no specific version is required.
  */
 public record Dependency(
         ProjectDependencyType dependencyType,
@@ -35,20 +35,21 @@ public record Dependency(
 ) {
 
     /**
-     * Creates a new dependency.
+     * Creates a dependency without a specific version.
      *
-     * @param dependencyType  The type of the dependency.
-     * @param projectIdOrSlug The project id or slug of the dependency.
+     * @param dependencyType The type of the dependency.
+     * @param projectIdOrSlug The project ID or slug of the dependency.
      */
     public Dependency(ProjectDependencyType dependencyType, String projectIdOrSlug) {
         this(dependencyType, projectIdOrSlug, null);
     }
 
     /**
-     * Converts this dependency to a project dependency.
+     * Resolves the project and optional version identifiers through the Modrinth API.
      *
      * @param modrinthAPI The Modrinth API client to use.
-     * @return The project dependency.
+     * @return The resolved Modrinth project dependency.
+     * @throws NullPointerException If a required project or version identifier cannot be resolved.
      */
     public ProjectDependency toProjectDependency(ModrinthAPI modrinthAPI) {
         String projectId;

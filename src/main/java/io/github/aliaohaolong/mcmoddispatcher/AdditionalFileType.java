@@ -21,44 +21,44 @@ import com.google.gson.annotations.SerializedName;
 import java.util.Locale;
 
 /**
- * This enum represents the additional file types of a mod.
+ * Defines the Modrinth file types available for additional upload files.
  */
 public enum AdditionalFileType {
 
     /**
-     * Other additional file type.
+     * Another additional file without a Modrinth-specific file type.
      */
     @SerializedName("")
     OTHER,
 
     /**
-     * Sources jar file type.
+     * A sources JAR file.
      */
     @SerializedName("sources-jar")
     SOURCES_JAR,
 
     /**
-     * Development jar file type.
+     * A development JAR file.
      */
     @SerializedName("dev-jar")
     DEV_JAR,
 
     /**
-     * Javadoc jar file type.
+     * A Javadoc JAR file.
      */
     @SerializedName("javadoc-jar")
     JAVADOC_JAR,
 
     /**
-     * Signature file type.
+     * A signature file.
      */
     @SerializedName("signature")
     SIGNATURE;
 
     /**
-     * Returns the string representation of this enum constant.
+     * Returns the Modrinth file type value.
      *
-     * @return the string representation of this enum constant
+     * @return The lowercase file type value, or {@code null} for {@link #OTHER}.
      */
     @Override
     public String toString() {
