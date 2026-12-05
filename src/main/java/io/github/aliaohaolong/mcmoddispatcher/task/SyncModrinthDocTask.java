@@ -42,8 +42,8 @@ public abstract class SyncModrinthDocTask extends AbstractSyncModrinthDocTask {
         ModifyProject.ProjectModifications response = modrinthAPI.projects().modify(getProjectId().get(), request).join();
         // 处理响应
         getLogger().lifecycle("Successfully uploaded body to {} ({}).",
-                getModrinthProjectInfo().getSlug(),
-                getModrinthProjectInfo().getId());
+                getModrinthProjectInfo(modrinthAPI).getSlug(),
+                getModrinthProjectInfo(modrinthAPI).getId());
     }
 
 }

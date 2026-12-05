@@ -45,10 +45,13 @@ public abstract class AbstractTask<T> extends DefaultTask {
     /**
      * Gets the Modrinth project information loaded during task execution.
      *
+     * @param modrinthAPI The Modrinth API client.
      * @return The Modrinth project information, or {@code null} before execution.
      */
     @Internal
-    public Project getModrinthProjectInfo() {
+    public Project getModrinthProjectInfo(ModrinthAPI modrinthAPI) {
+        if (modrinthProjectInfo == null)
+            modrinthProjectInfo = modrinthAPI.projects().get(getProjectId().get()).join();
         return modrinthProjectInfo;
     }
 
@@ -86,7 +89,7 @@ public abstract class AbstractTask<T> extends DefaultTask {
     // -------------------- task action --------------------
 
     /**
-     * Creates the API client, loads project information, builds the request, and executes the task.
+     * Creates the API client, builds the request, and executes the task.
      */
     @TaskAction
     public void run() {
@@ -99,8 +102,6 @@ public abstract class AbstractTask<T> extends DefaultTask {
                 .build();
         // 创建 Modrinth API
         ModrinthAPI modrinthAPI = ModrinthAPI.rateLimited(userAgent, getToken().get());
-        // 查询项目信息
-        modrinthProjectInfo = modrinthAPI.projects().get(getProjectId().get()).join();
         // 构建请求
         T request = buildRequest(modrinthAPI);
         // 执行

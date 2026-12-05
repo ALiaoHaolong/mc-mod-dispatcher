@@ -44,8 +44,8 @@ public abstract class PublishTask extends AbstractPublishTask {
         // 处理响应
         getLogger().lifecycle("Successfully uploaded version {} to {} ({}) as version ID {}.",
                 response.getVersionNumber(),
-                getModrinthProjectInfo().getSlug(),
-                getModrinthProjectInfo().getId(),
+                getModrinthProjectInfo(modrinthAPI).getSlug(),
+                getModrinthProjectInfo(modrinthAPI).getId(),
                 response.getId());
     }
 
