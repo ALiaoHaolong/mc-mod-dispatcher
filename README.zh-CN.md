@@ -7,30 +7,31 @@
 
 🌐 [English](README.md) | 中文
 
-Mc Mod Dispatcher 是一个用于将 Minecraft 模组发布到 Modrinth 的 Gradle 插件。一次配置，即可发布到你所支持的每一个 Minecraft 版本 —— 无需模组开发工具链。
+Mc Mod Dispatcher 是一个用于将 Minecraft 模组发布到 Modrinth 的 Gradle 插件。一次配置，即可发布到您所支持的每一个 Minecraft 版本 —— 无需模组开发工具链。
 
-## 支持的平台
+## ⭐ 支持的平台
 
 - [Modrinth](https://modrinth.com)
 
-## 使用指南
+> [!IMPORTANT]
+> Mc Mod Dispatcher 需要一个具有以下权限范围的 Modrinth 个人访问令牌（personal access token）：
+> 
+> - `CREATE_VERSION`：用于发布任务
+> - `PROJECT_WRITE`：用于文档同步
+> 
+> 您可以在[个人访问令牌页面](https://modrinth.com/settings/pats)生成令牌。
+> 
+> 如果您提供的令牌不具备所有必需的权限范围，将会收到如下错误：
+> 
+> ```text
+> EndpointException(error=unauthorized, description=Authentication Error: Invalid Authentication Credentials)
+> ```
 
-要使用本插件，你需要先将其添加到 Gradle 构建脚本中。之后，你就可以使用 `modrinth` 任务将版本上传到 Modrinth。
-
-Mc Mod Dispatcher 需要一个具有以下权限范围的个人访问令牌（personal access token）：
-
-- `CREATE_VERSION`（运行 `modrinth` 或 `modrinth-VERSION` 任务时需要）
-- `PROJECT_WRITE`（运行 `modrinthSyncBody` 任务时需要）
-
-你可以在[个人访问令牌页面](https://modrinth.com/settings/pats)生成令牌。如果你提供的令牌不具备所有必需的权限范围，将会收到如下错误：
-
-```text
-EndpointException(error=unauthorized, description=Authentication Error: Invalid Authentication Credentials)
-```
+## ⭐ 使用指南
 
 ### Groovy DSL
 
-首先，你需要在 `settings.gradle` 中添加以下内容：
+首先，您需要在 `settings.gradle` 中添加以下内容：
 
 ```groovy
 pluginManagement {
@@ -43,9 +44,7 @@ pluginManagement {
 }
 ```
 
-接着，在 `build.gradle` 中添加以下内容：
-
-[![](https://img.shields.io/gradle-plugin-portal/v/io.github.aliaohaolong.mc-mod-dispatcher?style=flat-square&logo=gradle&label=Gradle%20Plugin%20Portal)](https://plugins.gradle.org/plugin/io.github.aliaohaolong.mc-mod-dispatcher)
+在 `build.gradle` 中应用插件：
 
 ```groovy
 plugins {
@@ -53,12 +52,12 @@ plugins {
 }
 ```
 
-将 VERSION 替换为上方的版本号（不带 `v` 前缀）。
+将 `VERSION` 替换为 [Gradle Plugin Portal](https://plugins.gradle.org/plugin/io.github.aliaohaolong.mc-mod-dispatcher) 上显示的版本号（不带 `v` 前缀）。
 
 最后，在 `build.gradle` 中添加以下内容：
 
 ```groovy
-modrinth {
+mcmod {
     token = 'your_modrinth_api_token'
     projectId = 'your_modrinth_project_id'
     versionName = 'a_fancy_version_name'
@@ -80,7 +79,7 @@ modrinth {
         gameVersions '1.19', '1.19.1', '1.19.2'
     }
     versionType = 'release'
-    loaders = ['fabric', 'forge']
+    loaders = [ 'fabric', 'forge' ]
     featured = false
     primaryFile = layout.projectDirectory.file('build/libs/your_mod.jar')
     additionalFiles {
@@ -90,96 +89,134 @@ modrinth {
         signature layout.projectDirectory.file('build/signatures/your_mod-signatures.zip')
         other layout.projectDirectory.file('build/other/your_mod-other.zip')
     }
-    syncBodyFrom = providers.fileContents('Modrinth.md')
-    debugMode = true
+    modrinthDoc = providers.fileContents(layout.projectDirectory.file("Modrinth.md")).asText
 }
 ```
 
-### 可用属性
+此配置会生成以下任务：
+
+```text
+validate-1.18
+validate-1.19
+validate-modrinthDoc
+publish-1.18
+publish-1.19
+sync-modrinthDoc
+```
+
+每个 `gameVersions` 分组中的第一个版本决定任务名称。
+
+## ⭐ 可用属性
 
 | 属性 | 说明 | 默认值 |
-|------|------|--------|
-| token | 用于 Modrinth API 的有效 API 令牌。 | `MODRINTH_TOKEN` 环境变量 |
-| projectId | 要上传到的项目 ID。 | |
-| versionName | 版本名称。 | |
-| versionNumber | 版本号。 | |
-| changelog | 该版本的详细更新日志，支持 Markdown 格式。 | |
-| dependencies | 上传版本的依赖项。 | |
-| gameVersionGroups | 定义映射到独立上传任务的游戏版本分组。每个 `gameVersions` 会生成一个 `modrinth-VERSION` 任务。 | |
-| versionType | 版本类型（例如 `release`、`beta`、`alpha`）。 | `release` |
-| loaders | 该版本兼容的加载器列表（例如 `fabric`、`forge`）。 | |
-| featured | 是否将该版本设为推荐（featured）。 | `false` |
-| primaryFile | 该版本要上传的主文件。 | |
-| additionalFiles | 该版本要上传的附加文件，其中键为文件类型（例如 sourcesJar、devJar、javadocJar、signatures、other），值为文件提供者（file provider）。 | |
-| syncBodyFrom | 项目的详细描述文本。 | |
-| debugMode | 不会真正上传版本，而是打印将要上传的数据。 | `false` |
+|---|---|---|
+| `token` | Modrinth 个人访问令牌。 | `MODRINTH_TOKEN` 环境变量 |
+| `projectId` | Modrinth 项目的 ID。 | 必填 |
+| `versionName` | 发布版本的显示名称。 | 版本任务必需 |
+| `versionNumber` | 显示在 Modrinth 上的版本号。每个版本分组应使用不同的值。 | 版本任务必需 |
+| `changelog` | 版本的 Markdown 更新日志。 | `""` |
+| `dependencies` | 通过 `dependencies { }` DSL 声明的依赖项。 | 空 |
+| `gameVersionGroups` | 用于生成任务的 Minecraft 版本分组。 | 空 |
+| `versionType` | Modrinth 版本类型：`release`、`beta` 或 `alpha`。 | `release` |
+| `loaders` | 版本支持的加载器，例如 `fabric`、`forge` 或 `quilt`。 | 空 |
+| `featured` | 是否将该版本设为推荐（featured）。 | `false` |
+| `primaryFile` | 要上传的主模组 JAR 文件。 | 版本任务必需 |
+| `additionalFiles` | 随主 JAR 一起上传的附加文件。 | 空 |
+| `modrinthDoc` | Modrinth 项目页面的 Markdown 正文。 | 文档任务必需 |
 
-### 可用任务
+**动态的游戏版本**：在配置版本化的验证或发布任务时，`mcmod` 扩展会提供两个值：
 
-#### 上传版本
+- `mcmod.currentFirstVersion`：当前分组中的第一个 Minecraft 版本。
+- `mcmod.currentGameVersions`：当前分组中的所有 Minecraft 版本。
 
-`gameVersionGroups` 的配置语法如下：
+必须通过 provider 访问它们，以便 Gradle 在生成对应任务时对它们求值。
 
-```groovy
-modrinth {
-    // ...
-    gameVersionGroups {
-        gameVersions '1.18', '1.18.1', '1.18.2' // 这会生成一个 'modrinth-1.18' 任务，上传支持 Minecraft 1.18、1.18.1 和 1.18.2 的版本
-        gameVersions '1.19', '1.19.1', '1.19.2' // 这会生成一个 'modrinth-1.19' 任务，上传支持 Minecraft 1.19、1.19.1 和 1.19.2 的版本
-    }
-    // ...
-}
-```
+这些值可用于 `versionName`、`versionNumber`、`changelog`、`versionType`、`loaders`、`featured`、`primaryFile` 和 `additionalFiles`。
 
-每个 `gameVersions` 条目都对应一个 `modrinth-VERSION` 任务。任务名中的 `VERSION` 默认为该 `gameVersions` 中指定的第一个版本号。
-
-本插件允许在 `versionName`、`versionNumber`、`primaryFile` 和 `additionalFiles` 中使用动态版本号。
-
-- `modrinth.currentFirstVersion`：获取当前任务对应的第一个版本号。
-- `modrinth.currentGameVersions`：获取当前任务对应的游戏版本列表。
-
-例如：
+以下示例仅展示了部分受支持的属性：
 
 ```groovy
-modrinth {
-    // ...
-    versionName = provider { "${project.mod_name} ${project.mod_version} for Fabric ${modrinth.currentFirstVersion}" }
-    versionNumber = provider { "fabric-${project.mod_version}-mc${modrinth.currentFirstVersion}" }
-    primaryFile = provider { layout.projectDirectory.file("${project.mod_id}-fabric-${project.mod_version}-mc${modrinth.currentFirstVersion}.jar") }
+mcmod {
+    versionName = provider { "${project.mod_name} ${project.mod_version} for ${mcmod.currentFirstVersion}" }
+    versionNumber = provider { "${project.mod_version}-mc${mcmod.currentFirstVersion}" }
+    primaryFile = provider { layout.projectDirectory.file("${project.mod_id}-${project.mod_version}-mc${mcmod.currentFirstVersion}.jar") }
     additionalFiles {
-        // 其他附加文件的处理方式同理
-        sourcesJar provider { layout.projectDirectory.file("${project.mod_id}-fabric-${project.mod_version}-mc${modrinth.currentFirstVersion}-sources.jar") }
+        sourcesJar provider { layout.projectDirectory.file("${project.mod_id}-${project.mod_version}-mc${mcmod.currentFirstVersion}-sources.jar") }
     }
 }
 ```
+
+## ⭐ 可用任务
+
+### 版本验证
+
+对于以 `1.18` 开头的分组：
+
+```bash
+./gradlew validate-1.18
+```
+
+### 版本发布
+
+```bash
+./gradlew publish-1.18
+```
+
+发布任务依赖于对应的验证任务，因此直接运行发布任务也会先验证该版本。
+
+### 文档验证
+
+```bash
+./gradlew validate-modrinthDoc
+```
+
+应用插件后就会注册文档任务。运行这些任务之前，请先配置 `modrinthDoc`。
+
+### 文档同步
+
+```bash
+./gradlew sync-modrinthDoc
+```
+
+此任务依赖于 `validate-modrinthDoc`，并会用配置的 Markdown 替换 Modrinth 项目页面的正文。
 
 > [!IMPORTANT]
-> 只有当值中引用了 `currentFirstVersion` 或 `currentGameVersions` 时，才需要用 `provider { }` 包裹。
-> 普通值（例如 `versionName = 'MyMod ${project.mod_version}'`）无需包裹。
+> 打印请求的载荷：
 >
-> 如果忘记包裹，构建会失败，报错如下：
->
-> ```text
-> > modrinth.currentGameVersions and modrinth.currentFirstVersion can only be read while tasks are being generated. Wrap it in a provider, e.g.: versionName = provider { "MyMod ${project.version} for Fabric ${modrinth.currentFirstVersion}" }
+> ```bash
+> ./gradlew validate-1.18 --print-request
+> ./gradlew validate-modrinthDoc --print-request
 > ```
 >
-> 这是预期行为：版本号取决于*正在生成哪个任务*，而 Gradle 会在任务执行之前就对 task 的输入求值。
+> `--print-request` 只在版本验证任务和文档验证任务中可用。
 
-#### 同步项目描述
+> [!TIP]
+> 如果验证已经成功，并且您明确希望在发布或同步时跳过验证，可以排除验证任务：
+>
+> ```bash
+> ./gradlew publish-1.18 publish-1.19 -x validate-1.18 -x validate-1.19
+> ./gradlew sync-modrinthDoc -x validate-modrinthDoc
+> ```
+>
+> `-x` 仅对当前调用生效，不会从构建配置中移除依赖关系。
 
-当你配置了 `syncBodyFrom` 时，会生成一个 `modrinthSyncBody` 任务。运行该任务会将 `syncBodyFrom` 指定的文本上传为你的 Modrinth 项目的描述正文。
+## ⭐ 配置缓存和构建缓存
 
-## 贡献者 ✨
+本插件支持 Gradle 的配置缓存（Configuration Cache）。缓存命中会复用已配置的任务图，并跳过构建脚本求值、插件应用和任务生成。
+
+本插件不支持 Gradle 的隔离项目（Isolated Projects）。
+
+## ⭐ 贡献者 ✨
 
 <a href="https://github.com/aliaohaolong/mc-mod-dispatcher/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=aliaohaolong/mc-mod-dispatcher" alt="aliaohaolong"/>
 </a>
 
-## 许可证
+## ⭐ 许可证
 
 本项目基于 Apache License 2.0 授权，详情请参阅 [LICENSE](LICENSE) 文件。
 
-## 致谢
+## ⭐ 致谢
 
 - [Minotaur](https://github.com/modrinth/minotaur)
 - [Mod Publisher](https://github.com/firstdarkdev/modpublisher)
