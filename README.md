@@ -9,6 +9,8 @@
 
 A Gradle plugin for publishing Minecraft mods to Modrinth. Configure once, publish to every Minecraft version you support — no mod dev toolchain required.
 
+The plugin supports Gradle's Configuration Cache and Isolated Projects.
+
 ## ⭐ Supported Platforms
 
 - [Modrinth](https://modrinth.com)
@@ -199,12 +201,6 @@ This task depends on `validate-modrinthDoc` and replaces the Modrinth project pa
 > ```
 >
 > `-x` applies only to the current invocation and does not remove the dependency from your build configuration.
-
-## ⭐ Configuration Cache and Isolated Projects
-
-The plugin supports Gradle's Configuration Cache. A cache hit reuses the configured Task Graph and skips build script evaluation, plugin application, and task generation.
-
-Isolated Projects is not supported.
 
 ## ⭐ Contributors ✨
 

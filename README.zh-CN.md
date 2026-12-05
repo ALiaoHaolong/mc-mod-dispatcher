@@ -9,6 +9,8 @@
 
 Mc Mod Dispatcher 是一个用于将 Minecraft 模组发布到 Modrinth 的 Gradle 插件。一次配置，即可发布到您所支持的每一个 Minecraft 版本 —— 无需模组开发工具链。
 
+本插件支持 Gradle 的配置缓存（Configuration Cache）和隔离项目（Isolated Projects）。
+
 ## ⭐ 支持的平台
 
 - [Modrinth](https://modrinth.com)
@@ -199,12 +201,6 @@ mcmod {
 > ```
 >
 > `-x` 仅对当前调用生效，不会从构建配置中移除依赖关系。
-
-## ⭐ 配置缓存和构建缓存
-
-本插件支持 Gradle 的配置缓存（Configuration Cache）。缓存命中会复用已配置的任务图，并跳过构建脚本求值、插件应用和任务生成。
-
-本插件不支持 Gradle 的隔离项目（Isolated Projects）。
 
 ## ⭐ 贡献者 ✨
 
