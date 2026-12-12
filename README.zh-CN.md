@@ -182,7 +182,7 @@ mcmod {
 
 此任务依赖于 `validate-modrinthDoc`，并会用配置的 Markdown 替换 Modrinth 项目页面的正文。
 
-> [!IMPORTANT]
+> [!TIP]
 > 打印请求的载荷：
 >
 > ```bash
@@ -191,16 +191,6 @@ mcmod {
 > ```
 >
 > `--print-request` 只在版本验证任务和文档验证任务中可用。
-
-> [!TIP]
-> 如果验证已经成功，并且您明确希望在发布或同步时跳过验证，可以排除验证任务：
->
-> ```bash
-> ./gradlew publish-1.18 publish-1.19 -x validate-1.18 -x validate-1.19
-> ./gradlew sync-modrinthDoc -x validate-modrinthDoc
-> ```
->
-> `-x` 仅对当前调用生效，不会从构建配置中移除依赖关系。
 
 ## ⭐ 贡献者 ✨
 

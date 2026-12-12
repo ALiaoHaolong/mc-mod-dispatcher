@@ -182,7 +182,7 @@ The documentation tasks are registered whenever the plugin is applied. Configure
 
 This task depends on `validate-modrinthDoc` and replaces the Modrinth project page body with the configured Markdown.
 
-> [!IMPORTANT]
+> [!TIP]
 > To print the request payload:
 > 
 > ```bash
@@ -191,16 +191,6 @@ This task depends on `validate-modrinthDoc` and replaces the Modrinth project pa
 > ```
 > 
 > `--print-request` is available only on version validation tasks and documentation validation tasks.
-
-> [!TIP]
-> If validation has already succeeded, and you explicitly want to skip it during publication or synchronization, exclude the validation tasks:
->
-> ```bash
-> ./gradlew publish-1.18 publish-1.19 -x validate-1.18 -x validate-1.19
-> ./gradlew sync-modrinthDoc -x validate-modrinthDoc
-> ```
->
-> `-x` applies only to the current invocation and does not remove the dependency from your build configuration.
 
 ## ⭐ Contributors ✨
 
